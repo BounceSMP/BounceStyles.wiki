@@ -100,9 +100,6 @@ Used to specifically tell BounceStyles which model file to use. Otherwise, it wi
 _(Optional)_ `texture_id`<br>
 Used to specifically tell BounceStyles which texture file to apply to your model. Otherwise, it will use `name` and assume the location as follows: `assets/bounce_styles/textures/<name>.png`
 
-_(Optional)_ `animations`<br>
-Used to tell BounceSMP which Animations, from your .animation.json, to associate with particular player states. (More details further below).
-
 _(Optional)_ `animation_id`<br>
 Used to specifically tell BounceStyles which animation file to use (If you also specify `animations`). Otherwise, it will use `name` and assume the location as follows: `assets/bounce_styles/animations/<name>.animation.json`
 
@@ -116,6 +113,9 @@ Available parts include: `head`, `body`, `left_arm`, `right_arm`, `left_leg`, an
 
 _(Optional)_ `transition_ticks`<br>
 Specify how long animation transitions should take between states. (i.e. from Idle to Walking, etc.)
+
+_(Optional)_ `animations`<br>
+Used to tell BounceSMP which Animations, from your .animation.json, to associate with particular player states.
 
 When it comes to animations, there are a couple of states you can assign animations to, as follows;<br>
 (Ordered based on Highest to Lowest Priority used by the Animation System)<br>
