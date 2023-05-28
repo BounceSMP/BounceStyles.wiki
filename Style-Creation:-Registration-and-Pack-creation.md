@@ -7,7 +7,8 @@ In order to get our Style into the game, we need to do two things: Registering t
 Style Packs are the newest and recommended method of importing your Styles into BounceStyles.
 
 A Style Pack is essentially a Resource Pack; A folder or zip file that contains your assets and a file called `styles.json` which will contain all the details of each Style you wish to register with this pack.<br>
-The asset structure is the same as a Resource Pack, you should place your assets under `assets/<namespace>/`and the relevant directories (More details on these below)<br>
+The asset structure is the same as a Resource Pack, you should place your assets under `assets/<namespace>/`and the relevant directories (More details on these below)
+
 Style Packs are placed within the `styles` folder inside your Minecraft directory. (The same place your Resource Packs folder is located)<br>
 For servers, this is the same, with the directory you run your server in. (The same place your server.properties file is located)
 
