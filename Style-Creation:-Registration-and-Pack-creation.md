@@ -67,6 +67,25 @@ Here is a basic example of a `style.json` file that registers a single Style tha
   }
 ]
 ```
+You can regsiter multiple Styles within one Json file with comma separated entries;
+```json
+[
+  {
+    "name": "my_style",
+    ...
+  },
+	
+  {
+    "name": "second_style",
+    ...
+  },
+	
+  {
+    "name": "yet_another_style",
+    ...
+  }
+]
+```
 
 ### Json Breakdown
 
