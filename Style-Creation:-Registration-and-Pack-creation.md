@@ -1,132 +1,124 @@
 # Introduction
 
-In order to get our Style into the game, we need to do two things: Registering the Style into BounceStyles, and providing your models, textures, and animations, which can be done through Style Packs.
+In order to get our style into the game, we need to make a style pack. Style packs are essentially data packs and resource packs, stored in a central `styles` folder within the Minecraft instance directory.
 
-## Style Packs
+![Example](https://i.imgur.com/fui0X8D.png)
 
-Style Packs are the newest and recommended method of importing your Styles into BounceStyles.
+## Style Pack Structure
 
-A Style Pack is essentially a Resource Pack; A folder or zip file that contains your assets and a file called `styles.json` which will contain all the details of each Style you wish to register with this pack.<br>
-The asset structure is the same as a Resource Pack, you should place your assets under `assets/<namespace>/`and the relevant directories (More details on these below)
+A style pack can be either a folder or `.zip` file within the `styles` folder. It contains your assets and `.json` files which will store all the details of each style you wish to register with this pack.
 
-Style Packs are placed within the `styles` folder inside your Minecraft directory. (The same place your Resource Packs folder is located)<br>
-For servers, this is the same, with the directory you run your server in. (The same place your server.properties file is located)
+Client assets such as textures, models, animations, and language files are stored in `assets`.
 
-![](https://i.imgur.com/EbRU9vb.png)
+Server data, specifically the files that define your Styles for registration, is stored in `data`.
 
-## Pack Structure
+![Example](https://i.imgur.com/j70yoPu.png)
 
-Structuring your assets is important, as GeckoLib is rather strict with where files are located.
+### Assets
 
-You can use any namespace you like (for example: Minecraft's namespace is `minecraft`, so it's resources fall under `assets/minecraft/`).<br>
-By default, BounceStyles assumes your resources use the `bounce_styles` namespace.<br>
-If you wish to use your own, you will need to specify this when we get to registering our items.
+GeckoLib is rather strict with where files are located, so it's important to structure your assets as follows:
 
-The important thing to understand about structuring your assets is to follow these rules:
+- Models must go inside `assets/<namespace>/geo`
+- Textures must go inside `assets/<namespace>/textures`
+- Animations must go inside `assets/<namespace>/animations`
 
-- Make sure your models are inside `assets/<namespace>/geo`
-- Make sure your textures are inside `assets/<namespace>/textures`
-- Make sure your animations are inside `assets/<namespace>/animations`
+Replace `<namespace>` with whatever you like, but try to use something unique so that other style packs don't override your stuff by accident. For reference, Minecraft uses the `minecraft` namespace.
 
-![](https://i.imgur.com/IhlKYE5.png)
+> [!WARNING]
+> All namespaces, files, *and* folders **must** be lowercase and can only contain numbers, letters, underscores, and hyphens.
+> These rules are specified by Minecraft itself, and not following them will result in your style pack failing to load.
 
----
+### Data
 
-## Registering
+Registering your styles is all done the same as things like mob variants in a data pack; Each style you want to add to the game should be defined in a `.json` file within your `data` folder.
+The structure to follow for data is `data/<namespace>/bounce_styles/styles`, where you can then place the `.json` files for each of your styles.
 
-Registering your Styles is all done within your `styles.json` file, which you need to have located in the root of your Style Pack, the same place as your `pack.mcmeta` file and `assets` folder.
+#### Style Json Example
 
-![](https://i.imgur.com/h6kdS2i.png)
-
-Styles.json is formatted using Json, so I would recommend using a tool such as Notepad++ for editing this file, and using a Json Syntax checker if you are unfamiliar with how Json works.
-
-This particular json file should be a Json Array, containing a Json Object for each of your Styles. Styles made up of pieces for individual equip slots can be registered as one Style, and will be broken down based appropriately assuming you structured your model appropriately with the provided bones, and specify which slots BounceStyles should register for this Style in this Json object.
-
-### Json Example
-
-Here is a basic example of a `style.json` file that registers a single Style that is made up of a Head piece and a Body piece.
+Here is a basic example of a style `.json` file that registers a single style, and shows each of the available properties that can be specified for your styles.
 
 ```json
-[
-  {
-    "name": "my_style",
-    "model_id": "bounce_styles:armor/my_style.geo.json",
-    "texture_id": "bounce_styles:armor/my_style.png",
-    "animation_id": "bounce_styles:armor/my_style.animation.json",
-    "animations": {
-      "idle": "idle",
-      "walking": "walking",
-      "sprinting": "sprinting"
-    },
-    "slots": [
-      "head",
-      "body"
-    ],
-    "hidden_parts": [
-      "head"
-    ]
-  }
-]
-```
-You can regsiter multiple Styles within one Json file with comma separated entries;
-```json
-[
-  {
-    "name": "my_style",
-    ...
+{
+  "name": "example_style",
+  "model_id": "bounce_styles:example_style.geo.json",
+  "texture_id": "bounce_styles:example_style.png",
+  "texture_variants": [
+    "bounce_styles:example_style_blue.png",
+    "bounce_styles:example_style_pink.png"
+  ],
+  "animation_id": "bounce_styles:example_style.animation.json",
+  "animations": {
+    "idle": "idle_anim",
+    "walking": "walking_anim",
+    "sneaking": "sneaking_anim"
   },
-	
-  {
-    "name": "second_style",
-    ...
-  },
-	
-  {
-    "name": "yet_another_style",
-    ...
-  }
-]
+  "transition_ticks": 0,
+  "hidden_parts": [
+    "armor.*",
+    "curio.*",
+    "head",
+    "body",
+    "left_arm",
+    "right_arm",
+    "left_leg",
+    "right_leg"
+  ],
+  "slots": [
+    "head",
+    "body",
+    "legs",
+    "feet"
+  ],
+  "credits": [
+    "Me :)"
+  ]
+}
 ```
 
-### Json Breakdown
+> [!IMPORTANT]
+> When referencing a file from your style `.json`, BounceStyles will default to the `bounce_styles` namespace if one is not provided as part of a particular property.
 
-You can use the following list to understand what properties you can specify when adding a new entry to a json;
+#### Json Breakdown
 
-**(Required)** `name`<br>
-This is used as an internal ID for this Style. It will be used as default for missing optional fields, and is used to specify a Human Readable name in lang files.
+You can use the following list to understand what properties you can specify when adding a new entry to a style `.json`:
 
-_(Optional)_ `model_id`<br>
-Used to specifically tell BounceStyles which model file to use. Otherwise, it will use `name` and assume the location as follows: `assets/bounce_styles/geo/<name>.geo.json`
+- `name` **(Required)**
+  - This is used as an internal ID for this style. It will be used as default for missing optional fields, and is used to specify a human-readable name in lang files.
 
-_(Optional)_ `texture_id`<br>
-Used to specifically tell BounceStyles which texture file to apply to your model. Otherwise, it will use `name` and assume the location as follows: `assets/bounce_styles/textures/<name>.png`
+- `model_id` _(Optional)_
+  - Used to specifically tell BounceStyles which model file to use. Otherwise, it will use `name` and assume the location as follows: `assets/bounce_styles/geo/<name>.geo.json`
 
-_(Optional)_ `animation_id`<br>
-Used to specifically tell BounceStyles which animation file to use (If you also specify `animations`). Otherwise, it will use `name` and assume the location as follows: `assets/bounce_styles/animations/<name>.animation.json`
+- `texture_id` _(Optional)_
+  - Used to specifically tell BounceStyles which texture file to apply to your model. Otherwise, it will use `name` and assume the location as follows: `assets/bounce_styles/textures/<name>.png`
 
-**(Required)** `slots`<br>
-A Json Array used to specify which Slots this Style is designed for. BounceStyles will use this to split the model up and display the appropriate bones for each slot.
-Accepted Slots are: `head`, `body`, `legs`, and `feet`.
+- `animation_id` _(Optional)_
+  - Used to specifically tell BounceStyles which animation file to use if you also specify `animations`. Otherwise, it will use `name` and assume the location as follows: `assets/bounce_styles/animations/<name>.animation.json`
 
-_(Optional)_ `hidden_parts`<br>
-A Json Array used to specify Player Model Parts to hide when this piece is equipped.
-Available parts include: `head`, `body`, `left_arm`, `right_arm`, `left_leg`, and `right_leg`.
+- `slots` **(Required)**
+  - An array used to specify which slots this style is designed for. BounceStyles will use this to split the model up and display the appropriate bones for each slot.
+  - Accepted slots are: `head`, `body`, `legs`, and `feet`.
 
-_(Optional)_ `transition_ticks`<br>
-Specify how long animation transitions should take between states. (i.e. from Idle to Walking, etc.)
+- `hidden_parts` _(Optional)_
+  - An array used to specify player model parts to hide when this piece is equipped.
+  - Available parts include: `head`, `body`, `left_arm`, `right_arm`, `left_leg`, and `right_leg`.
+  - You can also hide armor slots, and even accessories added with the Curios or Trinkets mods.
+    - For armor, you can use `armor.head`, `armor.body`, `armor.legs`, or `armor.feet`.
+      - Use `armor.*` to hide all armor slots. 
+    - For Curios/Trinkets slots, you can use `curios.<group>` or `curios.<group>.<slot>`.
+      - Use `curios.*` to hide all Curios/Trinkets slots.
 
-_(Optional)_ `animations`<br>
-Used to tell BounceSMP which Animations, from your .animation.json, to associate with particular player states.
+- `transition_ticks` _(Optional)_
+  - Specify how long animation transitions should take between states. (i.e. changing from idle to walking, etc.)
 
-When it comes to animations, there are a couple of states you can assign animations to, as follows;<br>
-(Ordered based on Highest to Lowest Priority used by the Animation System)<br>
-`sleeping` - When the player is asleep in a bed.<br>
-`swimming` - When the player is swimming. (”Sprinting” in water)<br>
-`flying` - When the player is Flying with Elytra.<br>
-`in_air` - When the player is not on the ground. (Jumping, Falling etc.)<br>
-`sneaking` - When the player is sneaking/crouched.<br>
-`sprinting` - When the player is sprinting.<br>
-`walking` - When the player is walking.<br>
-`idle` - When the player is standing still.
-
-***You don't need to define all of these states, only the ones that you wish to apply animations to***.
+- `animations` _(Optional)_
+  - Used to tell BounceSMP which animations, from your `<name>.animation.json`, to associate with particular player states.
+  - When it comes to animations, there are a number of states you can assign animations to, as follows (ordered based on highest to lowest priority used by the animation system):
+    - `sleeping` - When the player is asleep in a bed.
+    - `swimming` - When the player is swimming. (i.e. "sprinting" in water)
+    - `flying` - When the player is flying with elytra.
+    - `in_air` - When the player is not on the ground. (i.e. jumping, falling, etc.)
+    - `sneaking` - When the player is sneaking/crouched.
+    - `sprinting` - When the player is sprinting.
+    - `walking` - When the player is walking.
+    - `idle` - When the player is standing still.
+  - ***You don't need to define all of these states, only the ones that you wish to apply animations to***.
