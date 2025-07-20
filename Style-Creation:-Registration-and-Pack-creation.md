@@ -31,6 +31,7 @@ Replace `<namespace>` with whatever you like, but try to use something unique so
 ### Data
 
 Registering your styles is all done the same as things like mob variants in a data pack; Each style you want to add to the game should be defined in a `.json` file within your `data` folder.
+
 The structure to follow for data is `data/bounce_styles/bounce_styles/styles` (The two `bounce_styles` folders here is not a typing mistake, this is due to how modded registries work), where you can then place the `.json` files for each of your styles.
 
 #### Style Json Example
